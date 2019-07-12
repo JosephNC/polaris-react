@@ -109,17 +109,17 @@ describe('<RadioButton />', () => {
       const button = mountWithContext(
         <RadioButton label="RadioButton" disabled />,
       );
-      expect(button.find('input')).toBeDisabled();
+      expect(button.find('input')).toHaveReactProps({disabled: true});
     });
 
     it('is only disabled when disabled is explicitly set to true', () => {
       let element = mountWithContext(<RadioButton label="RadioButton" />);
-      expect(element.find('input')).not.toBeDisabled();
+      expect(element.find('input')).not.toHaveReactProps({disabled: true});
 
       element = mountWithContext(
         <RadioButton label="RadioButton" disabled={false} />,
       );
-      expect(element.find('input')).not.toBeDisabled();
+      expect(element.find('input')).not.toHaveReactProps({disabled: true});
     });
   });
 
